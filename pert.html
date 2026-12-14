@@ -227,7 +227,8 @@ select[multiple] option{padding:5px 7px;border-radius:3px;margin-bottom:1px}
 .cc-div{height:1px;background:var(--b);margin:11px 0}
 .cc-mg{display:flex;justify-content:space-between;align-items:center}
 .cc-mgl{font-size:12px;color:var(--t2);display:flex;align-items:center;gap:5px}
-.mv{padding:3px 11px;border-radius:20px;font-size:11.5px;font-weight:600;font-family:var(--mn)}
+.mv{padding:3px 11px;border-radius:20px;font-size:11.5px;font-weight:600;font-family:var(--mn);white-space:nowrap;flex-shrink:0}
+.cc-mg{gap:6px}
 .mv.z{background:var(--pk-lt);color:var(--pk-tx);border:1px solid var(--pk-bd)}
 .mv.p{background:var(--gn-lt);color:var(--gn);border:1px solid var(--gn-bd)}
 
@@ -672,7 +673,7 @@ hr{border:none;border-top:1px solid var(--b);margin:14px 0}
               <table>
                 <thead><tr><th>Tâche</th><th>Durée</th><th>Début +
                       tôt</th><th>Fin + tôt</th><th>Début + tard</th><th>Fin +
-                      tard</th><th>Marge</th></tr></thead>
+                      tard</th><th>Marge totale</th><th>Marge libre</th></tr></thead>
                 <tbody id="cpt-body"></tbody>
               </table>
             </div>
@@ -1121,6 +1122,13 @@ function pertCalc(tasks){
     M[t.id].margin=Math.round((M[t.id].late-M[t.id].early)*100)/100;
     M[t.id].critical=(Math.abs(M[t.id].margin)<0.001);
   });
+
+  // MARGE LIBRE : retard possible sans déplacer les tâches suivantes
+  sorted.forEach(t=>{
+    const succs=sorted.filter(s=>(s.preds||[]).includes(t.id));
+    const nextEarly=succs.length?Math.min(...succs.map(s=>M[s.id].early)):dur;
+    M[t.id].free=Math.round((nextEarly-(M[t.id].early+M[t.id].dur))*100)/100;
+  });
   return{sorted,map:M,dur};
 }
 
@@ -1489,7 +1497,7 @@ function renderCalcPage(){
   const empty=document.getElementById('calc-empty');const grid=document.getElementById('calc-grid');
   if(!p||!p.calcDone||!p.tasks.length){empty.style.display='block';grid.style.display='none';return;}
   empty.style.display='none';grid.style.display='grid';
-  const{sorted}=pertCalc(p.tasks);
+  const{sorted,map}=pertCalc(p.tasks);
   grid.innerHTML=sorted.map(t=>`
     <div class="cc ${t.critical?'cr-c':''}">
       <div class="cc-h"><div class="cc-n">${t.name}</div><span class="bdg ${t.critical?'cr':'nr'}">${t.critical?'Critique':'Non-critique'}</span></div>
@@ -1504,8 +1512,12 @@ function renderCalcPage(){
       </div>
       <div class="cc-div"></div>
       <div class="cc-mg">
-        <span class="cc-mgl"><i class="bi bi-graph-up"></i> Marge :</span>
+        <span class="cc-mgl"><i class="bi bi-graph-up"></i> Marge totale</span>
         <span class="mv ${t.margin===0?'z':'p'}">${t.margin} jours</span>
+      </div>
+      <div class="cc-mg" style="margin-top:4px">
+        <span class="cc-mgl"><i class="bi bi-arrows-expand"></i> Marge libre</span>
+        <span class="mv ${map[t.id].free===0?'z':'p'}">${map[t.id].free} jours</span>
       </div>
     </div>`).join('');
 }
@@ -1515,6 +1527,7 @@ function renderCalcPage(){
 // ═══════════════════════════════════════════════
 function renderCrit(){
   const p=cur();
+  const freeMap=(p&&p.calcDone&&p.tasks.length)?pertCalc(p.tasks).map:{};
   document.getElementById('cpv-nt').textContent=p?p.tasks.length:'—';
   if(!p||!p.calcDone){
     document.getElementById('cpv-dur').textContent='—';document.getElementById('cpv-nc').textContent='—';
@@ -1548,7 +1561,8 @@ function renderCrit(){
     <td style="color:var(--gn);font-family:var(--mn)">Jour ${t.early+t.dur}</td>
     <td style="color:var(--am);font-family:var(--mn)">Jour ${t.late}</td>
     <td style="color:var(--am);font-family:var(--mn)">Jour ${t.late+t.dur}</td>
-    <td><span class="bdg cr">0 j</span></td>
+    <td><span class="bdg cr">${t.margin} j</span></td>
+    <td><span class="bdg nr">${freeMap[t.id]?freeMap[t.id].free:0} j</span></td>
   </tr>`).join('');
 }
 
@@ -1759,9 +1773,9 @@ function renderInterp(id){
   const allIds=new Set(sorted.map(x=>x.id));
   const predSet=new Set(sorted.flatMap(x=>x.preds));
   const isEnd=succs.length===0;
-  // Marges du cours (M. Sow) : libre et certaine en plus de la marge totale
+  // Marges du cours (M. Sow) : la marge libre vient de pertCalc (t.free)
   const nextEarly=isEnd?dur:Math.min(...succs.map(s=>s.early));
-  const margeLibre=nextEarly-(t.early+t.dur);
+  const margeLibre=t.free;
   const critPath=sorted.filter(x=>x.critical).sort((a,b)=>a.early-b.early).map(x=>x.id);
 
   let html=``;
