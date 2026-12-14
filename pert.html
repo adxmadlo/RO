@@ -2324,13 +2324,13 @@ function exportGanttPNG(){
 // Ligne du temps + colonnes pour le classeur Excel
 function ganttSheetData(){
   const p=cur();
-  const {sorted,dur}=pertCalc(p.tasks);
+  const {sorted,map,dur}=pertCalc(p.tasks);
   const total=Math.max(1,Math.ceil(dur));
   const lvl=taskLevels(p.tasks);
-  const header=['ID','Tâche','Durée (j)','Niveau','Début au plus tôt','Fin au plus tôt','Début au plus tard','Fin au plus tard','Marge (j)','Critique'];
+  const header=['ID','Tâche','Durée (j)','Niveau','Début au plus tôt','Fin au plus tôt','Début au plus tard','Fin au plus tard','Marge totale (j)','Marge libre (j)','Critique'];
   for(let d=1;d<=total;d++)header.push('J'+d);
   const rows=sorted.map(t=>{
-    const r=[t.id,t.name,t.dur,lvl[t.id]||1,t.early,t.early+t.dur,t.late,t.late+t.dur,t.margin,t.critical?'Oui':'Non'];
+    const r=[t.id,t.name,t.dur,lvl[t.id]||1,t.early,t.early+t.dur,t.late,t.late+t.dur,t.margin,map[t.id]?map[t.id].free:0,t.critical?'Oui':'Non'];
     for(let d=1;d<=total;d++)r.push(d>t.early&&d<=t.early+t.dur?'X':'');
     return r;
   });
@@ -2355,7 +2355,7 @@ async function exportGanttExcel(){
     const XLSX=await loadXLSX();
     const aoa=[header,...rows];
     const ws=XLSX.utils.aoa_to_sheet(aoa);
-    ws['!cols']=[{wch:6},{wch:32},{wch:9},{wch:8},{wch:16},{wch:14},{wch:16},{wch:14},{wch:9},{wch:9}];
+    ws['!cols']=[{wch:6},{wch:32},{wch:9},{wch:8},{wch:16},{wch:14},{wch:16},{wch:14},{wch:15},{wch:14},{wch:9}];
     for(let d=0;d<total;d++)ws['!cols'].push({wch:4});
     ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:aoa.length-1,c:header.length-1}})};
     const wb=XLSX.utils.book_new();
@@ -2364,7 +2364,7 @@ async function exportGanttExcel(){
       ['Projet',p.name],
       ['Durée totale (jours)',dur],
       ['Nombre de tâches',rows.length],
-      ['Tâches critiques',rows.filter(r=>r[9]==='Oui').map(r=>r[0]).join(', ')],
+      ['Tâches critiques',rows.filter(r=>r[10]==='Oui').map(r=>r[0]).join(', ')],
       ['Niveaux',[...new Set(rows.map(r=>r[3]))].sort((a,b)=>a-b).join(', ')],
       ['Exporté le',new Date().toLocaleString('fr-FR')]
     ]);
