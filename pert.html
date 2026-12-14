@@ -451,7 +451,7 @@ hr{border:none;border-top:1px solid var(--b);margin:14px 0}
             <div class="net-cards">
               <div class="net-card" onclick="loadExample()">
                 <div class="nc-icon ex"><i class="bi bi-book-half"></i></div>
-                <h3>Exemple du cours (M. Gaye)</h3>
+                <h3>Exemple du cours (M. Sow)</h3>
                 <p>Projet PERT/CPM du cours avec navigation complète et Gantt.</p>
               </div>
               <div class="net-card" onclick="openNewProj()">
@@ -1065,7 +1065,7 @@ function goTo(p){
 }
 
 // ═══════════════════════════════════════════════
-// PERT ALGORITHM (M.Gaye UCAO — formules p.28)
+// PERT ALGORITHM (cours et TD de M. A. Sow — UCAO-Dakar)
 // ═══════════════════════════════════════════════
 function topoSort(tasks){
   const map={};tasks.forEach(t=>map[t.id]=t);
@@ -1296,7 +1296,7 @@ function saveProj(){
   sv();closeMd('md-np');window._importedTasks=null;
   renderSidebar();goTo('tasks');toast(`Projet "${name}" créé`,'ok');
 }
-function loadExample(){loadDemoCase('p_demo_gaye');}
+function loadExample(){loadDemoCase('p_demo_cours');}
 function loadDemoCase(id){
   ensureDemos();
   const d=projs.find(p=>p.id===id);
@@ -2029,12 +2029,12 @@ function toast(msg,type='info'){
 }
 
 // ═══════════════════════════════════════════════
-// DEMO DATA (exemple M.Gaye UCAO Lic Pro 2020-2021 p.28)
+// DEMO DATA (exemple du cours et TD1 de M. A. Sow — UCAO-Dakar)
 // ═══════════════════════════════════════════════
 // Exemples fournis avec l'application (non modifiables)
-const DEMO_GAYE={
-  id:'p_demo_gaye',name:'Exemple du cours (M. Gaye)',
-  desc:'Exemple PERT/CPM du cours RO — M. Gaye, UCAO',
+const DEMO_COURS={
+  id:'p_demo_cours',name:'Exemple du cours (M. Sow)',
+  desc:'Exemple PERT/CPM du cours RO — M. A. Sow, LRSI3 UCAO-Dakar',
   tasks:[
     {id:'A',name:'Tâche A',dur:16,preds:[]},
     {id:'B',name:'Tâche B',dur:14,preds:[]},
@@ -2072,8 +2072,8 @@ const DEMO_CAS2={
   ]};
 function ensureDemos(){
   // ancien identifiant de l'exemple unique -> retiré
-  projs=projs.filter(p=>p.id!=='p_demo');
-  [DEMO_GAYE,DEMO_CAS1,DEMO_CAS2].forEach(d=>{
+  projs=projs.filter(p=>p.id!=='p_demo'&&p.id!=='p_demo_gaye');
+  [DEMO_COURS,DEMO_CAS1,DEMO_CAS2].forEach(d=>{
     if(projs.find(p=>p.id===d.id))return;
     const proj={
       id:d.id,name:d.name,desc:d.desc,date:'2026-01-10',budget:null,
