@@ -300,6 +300,34 @@ select[multiple] option{padding:5px 7px;border-radius:3px;margin-bottom:1px}
 .result-pill.gn{background:var(--gn-lt);color:var(--gn);border:1px solid var(--gn-bd)}
 .result-pill.am{background:var(--am-lt);color:var(--am);border:1px solid var(--am-bd)}
 
+/* ═══ GANTT ═══ */
+.gantt-card{background:var(--w);border:1px solid var(--b);border-radius:var(--r3);box-shadow:var(--s);overflow:hidden}
+.gt{display:flex;align-items:flex-start}
+.gt-labels{width:240px;min-width:240px;border-right:1px solid var(--b2)}
+.gt-lhead{height:56px;display:flex;align-items:flex-end;padding:0 12px 8px;font-size:10.5px;font-weight:600;color:var(--t3);letter-spacing:.4px;text-transform:uppercase;border-bottom:1px solid var(--b);background:var(--off2)}
+.gt-lrow{height:36px;display:flex;align-items:center;gap:7px;padding:0 10px;font-size:12px;color:var(--t2);border-bottom:1px solid var(--b);overflow:hidden;white-space:nowrap}
+.gt-lrow b{font-family:var(--mn);font-size:10.5px;color:var(--t);background:var(--off2);border:1px solid var(--b);border-radius:4px;padding:1px 5px;flex-shrink:0}
+.gt-lrow>span:not(.gt-ldur){overflow:hidden;text-overflow:ellipsis}
+.gt-ldur{margin-left:auto;font-family:var(--mn);font-size:10.5px;color:var(--t3);flex-shrink:0}
+.gt-time{flex:1;overflow-x:auto;overflow-y:hidden}
+.gt-grid{width:max-content}
+.gt-weeks{display:flex;height:26px;background:var(--off2);border-bottom:1px solid var(--b)}
+.gt-week{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--t2);border-left:1px solid var(--b2);font-family:var(--mn);white-space:nowrap;overflow:hidden}
+.gt-week:last-child{border-right:1px solid var(--b2)}
+.gt-days{display:flex;height:30px;border-bottom:1px solid var(--b)}
+.gt-day{display:flex;align-items:center;justify-content:center;font-size:9.5px;color:var(--t3);border-left:1px solid var(--b);font-family:var(--mn);flex-shrink:0}
+.gt-day.wk{border-left:1px solid var(--b2);color:var(--t2);font-weight:600}
+.gt-rows{position:relative;background-repeat:repeat}
+.gt-row{position:relative;height:36px;border-bottom:1px solid var(--b)}
+.gt-bar{position:absolute;top:9px;height:18px;border-radius:4px;background:var(--bl);color:#fff;font-size:10px;font-family:var(--mn);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.14);cursor:default}
+.gt-bar.cr{background:var(--pk)}
+.gt-margin{position:absolute;top:15px;height:6px;border-radius:0 3px 3px 0;background:repeating-linear-gradient(45deg,var(--b3),var(--b3) 3px,transparent 3px,transparent 6px);opacity:.8}
+.gantt-empty{padding:60px 20px;text-align:center;color:var(--t3);font-size:12.5px}
+.gantt-empty i{display:block;font-size:30px;color:var(--b2);margin-bottom:10px}
+.gantt-analyse{font-size:12.5px;color:var(--t2);line-height:1.8}
+.gantt-analyse ul{margin:6px 0 0 18px}
+.gantt-analyse b{color:var(--t)}
+
 /* ═══ SIMULATION ═══ */
 .sim-card{background:var(--w);border:1px solid var(--b);border-radius:var(--r3);padding:20px;box-shadow:var(--s);margin-bottom:13px}
 .sim-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
@@ -396,6 +424,8 @@ hr{border:none;border-top:1px solid var(--b);margin:14px 0}
               class="bi bi-share"></i>Graphe PERT</div>
           <div class="ni" id="nav-mpm" onclick="goTo('mpm')"><i
               class="bi bi-diagram-3"></i>Réseau MPM</div>
+          <div class="ni" id="nav-gantt" onclick="goTo('gantt')"><i
+              class="bi bi-bar-chart-steps"></i>Diagramme de Gantt</div>
           <div class="ndiv"></div>
           <div class="ni" id="nav-interp" onclick="goTo('interp')"><i
               class="bi bi-lightbulb"></i>Interprétation</div>
@@ -419,13 +449,26 @@ hr{border:none;border-top:1px solid var(--b);margin:14px 0}
             <div class="net-cards">
               <div class="net-card" onclick="loadExample()">
                 <div class="nc-icon ex"><i class="bi bi-book-half"></i></div>
-                <h3>Exemple du cours</h3>
-                <p>Accédez directement à l’exemple PERT/CPM avec navigation complète.</p>
+                <h3>Exemple du cours (M. Gaye)</h3>
+                <p>Projet PERT/CPM du cours avec navigation complète et Gantt.</p>
               </div>
               <div class="net-card" onclick="openNewProj()">
                 <div class="nc-icon cu"><i class="bi bi-plus-circle"></i></div>
                 <h3>Nouveau projet</h3>
                 <p>Créer un projet en partant de zéro, en plein écran.</p>
+              </div>
+            </div>
+            <div class="saved-title" style="margin:32px 0 0"><i class="bi bi-journal-text"></i> Exercices du TD — M. Sow (TD1, 10-01-2026)</div>
+            <div class="net-cards" style="margin-top:14px">
+              <div class="net-card" onclick="loadDemoCase('p_demo_cas1')">
+                <div class="nc-icon" style="background:linear-gradient(135deg,#22c55e,#16a34a)"><i class="bi bi-bicycle"></i></div>
+                <h3>CAS 1 — Production de vélo</h3>
+                <p>7 tâches A à G — graphe PERT, chemin critique et planning Gantt.</p>
+              </div>
+              <div class="net-card" onclick="loadDemoCase('p_demo_cas2')">
+                <div class="nc-icon cu"><i class="bi bi-archive"></i></div>
+                <h3>CAS 2 — Intégration d’un GED</h3>
+                <p>7 tâches A à G de la société Lab0 — chemin critique et Gantt.</p>
               </div>
             </div>
             <div class="saved-sec" id="saved-sec" style="display:none">
@@ -707,6 +750,37 @@ hr{border:none;border-top:1px solid var(--b);margin:14px 0}
           </div>
         </div>
 
+        <!-- DIAGRAMME DE GANTT -->
+        <div class="pg" id="pg-gantt">
+          <div class="ph">
+            <div class="ph-l"><div class="pt">Diagramme de Gantt</div><div class="ps">Planning calendaire — barres = dates au plus tôt, hachures = marge disponible</div></div>
+            <div class="ph-r">
+              <button class="btn sm pri" id="gantt-b-jour" onclick="setGanttScale('jour')"><i class="bi bi-calendar3"></i> Jours</button>
+              <button class="btn sm" id="gantt-b-sem" onclick="setGanttScale('semaine')"><i class="bi bi-calendar-week"></i> Semaines</button>
+              <button class="btn sm" onclick="doCalc();renderGantt()"><i class="bi bi-arrow-clockwise"></i> Recalculer</button>
+              <button class="btn sm" onclick="exportGanttExcel()"><i class="bi bi-file-earmark-excel"></i> Excel</button>
+              <button class="btn sm" onclick="exportGanttPNG()"><i class="bi bi-image"></i> PNG</button>
+            </div>
+          </div>
+          <div class="cp-stats">
+            <div class="cp-s"><div class="cp-sl">Durée du projet</div><div class="cp-sv" id="g-kpi-dur">—</div></div>
+            <div class="cp-s"><div class="cp-sl">Tâches critiques</div><div class="cp-sv" id="g-kpi-crit">—</div></div>
+            <div class="cp-s"><div class="cp-sl">Marge totale cumulée</div><div class="cp-sv" id="g-kpi-marge">—</div></div>
+          </div>
+          <div class="gantt-card">
+            <div id="gantt-wrap"></div>
+            <div class="g-leg">
+              <div class="g-li"><div class="g-lc" style="background:var(--pk)"></div> Tâche critique (marge nulle)</div>
+              <div class="g-li"><div class="g-lc" style="background:var(--bl)"></div> Tâche non critique</div>
+              <div class="g-li"><div class="g-lc" style="background:repeating-linear-gradient(45deg,var(--b3),var(--b3) 2px,transparent 2px,transparent 4px)"></div> Marge (retard possible)</div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:14px">
+            <div class="ct"><i class="bi bi-lightbulb"></i> Chemin critique et leviers d’optimisation</div>
+            <div id="gantt-analyse" class="gantt-analyse"></div>
+          </div>
+        </div>
+
         <!-- INTERPRÉTATION -->
         <div class="pg" id="pg-interp">
           <div class="ph"><div class="ph-l"><div class="pt">Interprétation des
@@ -946,7 +1020,7 @@ const cur=()=>projs.find(p=>p.id===curId)||null;
 // ═══════════════════════════════════════════════
 // ROUTING
 // ═══════════════════════════════════════════════
-const PAGES=['home','create','tasks','ord','calculs','crit','graph','mpm','interp','sim'];
+const PAGES=['home','create','tasks','ord','calculs','crit','graph','mpm','gantt','interp','sim'];
 function goTo(p){
   PAGES.forEach(x=>{
     document.getElementById('pg-'+x).classList.remove('on');
@@ -964,8 +1038,8 @@ function goTo(p){
   if(btnBack)btnBack.style.display=(p==='home'?'none':'flex');
   if(btnNew)btnNew.style.display=(p==='home'?'inline-flex':'none');
   if(btnDemo)btnDemo.style.display=(p==='home'?'inline-flex':'none');
-  if(navTitle)navTitle.textContent = p==='home' ? 'PERT / CPM' : p==='create' ? 'Créer un nouveau projet' : p==='tasks' ? 'Tâches du projet' : p==='ord' ? 'Ordonnancement' : p==='calculs' ? 'Calculs PERT' : p==='crit' ? 'Chemin Critique' : p==='graph' ? 'Graphe PERT' : p==='mpm' ? 'Réseau MPM' : p==='interp' ? 'Interprétation' : p==='sim' ? 'Simulation' : 'PERT / CPM';
-  if(navSub)navSub.textContent = p==='home' ? 'Planificateur de Projet' : p==='create' ? 'Ajoutez un projet PERT/CPM complet' : p==='tasks' ? 'Gérez les tâches de votre projet' : p==='ord' ? 'Réorganisez les tâches par priorités' : p==='calculs' ? 'Dates au plus tôt, au plus tard, marges' : p==='crit' ? 'Analyse des tâches critiques' : p==='graph' ? 'Visualisez le réseau PERT' : p==='mpm' ? 'Réseau MPM interactif' : p==='interp' ? 'Explications des résultats' : p==='sim' ? 'Suivi d’avancement jour par jour' : '';
+  if(navTitle)navTitle.textContent = p==='home' ? 'PERT / CPM' : p==='create' ? 'Créer un nouveau projet' : p==='tasks' ? 'Tâches du projet' : p==='ord' ? 'Ordonnancement' : p==='calculs' ? 'Calculs PERT' : p==='crit' ? 'Chemin Critique' : p==='graph' ? 'Graphe PERT' : p==='mpm' ? 'Réseau MPM' : p==='gantt' ? 'Diagramme de Gantt' : p==='interp' ? 'Interprétation' : p==='sim' ? 'Simulation' : 'PERT / CPM';
+  if(navSub)navSub.textContent = p==='home' ? 'Planificateur de Projet' : p==='create' ? 'Ajoutez un projet PERT/CPM complet' : p==='tasks' ? 'Gérez les tâches de votre projet' : p==='ord' ? 'Réorganisez les tâches par priorités' : p==='calculs' ? 'Dates au plus tôt, au plus tard, marges' : p==='crit' ? 'Analyse des tâches critiques' : p==='graph' ? 'Visualisez le réseau PERT' : p==='mpm' ? 'Réseau MPM interactif' : p==='gantt' ? 'Planning calendaire et marges' : p==='interp' ? 'Explications des résultats' : p==='sim' ? 'Suivi d’avancement jour par jour' : '';
   // Show/hide fixed sim bar
   const sfb=document.getElementById('sim-fixed-bar');
   const proj=cur();
@@ -982,6 +1056,7 @@ function goTo(p){
   if(p==='crit')renderCrit();
   if(p==='graph')setTimeout(drawPERT,60);
   if(p==='mpm')setTimeout(initCy,80);
+  if(p==='gantt')renderGantt();
   if(p==='interp')renderInterpSel();
   if(p==='sim')renderSimPage();
 }
@@ -1192,18 +1267,14 @@ function saveProj(){
   sv();closeMd('md-np');window._importedTasks=null;
   renderSidebar();goTo('tasks');toast(`Projet "${name}" créé`,'ok');
 }
-function loadExample(){
-  let demo=projs.find(p=>p.id==='p_demo');
-  if(!demo){
-    loadDemo();
-    demo=projs.find(p=>p.id==='p_demo');
-    if(!demo){toast('Impossible de charger l’exemple','er');return;}
-  }
-  curId=demo.id;
-  renderSidebar();
-  goTo('tasks');
-  toast('Exemple du cours chargé','ok');
+function loadExample(){loadDemoCase('p_demo_gaye');}
+function loadDemoCase(id){
+  ensureDemos();
+  const d=projs.find(p=>p.id===id);
+  if(!d){toast('Exemple indisponible','er');return;}
+  curId=id;renderSidebar();goTo('gantt');toast(d.name+' chargé','ok');
 }
+const isDemoProj=p=>!!p&&String(p.id).indexOf('p_demo')===0;
 function selectProj(id){curId=id;renderSidebar();goTo('tasks');}
 
 // ═══════════════════════════════════════════════
@@ -1211,7 +1282,7 @@ function selectProj(id){curId=id;renderSidebar();goTo('tasks');}
 // ═══════════════════════════════════════════════
 function openAddTask(){
   const p=cur();if(!p)return;
-  if(p.id==='p_demo'){toast('L\'exemple du cours ne peut pas être modifié','er');return;}
+  if(isDemoProj(p)){toast('L\'exemple du cours ne peut pas être modifié','er');return;}
   document.getElementById('at-id').value='';document.getElementById('at-n').value='';document.getElementById('at-d').value='';
   const sel=document.getElementById('at-p');
   sel.innerHTML=p.tasks.map(t=>`<option value="${t.id}">${t.id} — ${t.name}</option>`).join('');
@@ -1234,7 +1305,7 @@ function submitAT(){
 }
 function delTask(id){
   const p=cur();if(!p)return;
-  if(p.id==='p_demo'){toast('L\'exemple du cours ne peut pas être modifié','er');return;}
+  if(isDemoProj(p)){toast('L\'exemple du cours ne peut pas être modifié','er');return;}
   if(!confirm(`Supprimer la tâche "${id}" ?`))return;
   p.tasks=p.tasks.filter(t=>t.id!==id);
   p.tasks.forEach(t=>{t.preds=t.preds.filter(pr=>pr!==id)});
@@ -1246,7 +1317,7 @@ function delTask(id){
 let editingId=null;
 function openEdit(id){
   const p=cur();if(!p)return;
-  if(p.id==='p_demo'){toast('L\'exemple du cours ne peut pas être modifié','er');return;}
+  if(isDemoProj(p)){toast('L\'exemple du cours ne peut pas être modifié','er');return;}
   const t=p.tasks.find(x=>x.id===id);if(!t)return;
   editingId=id;
   document.getElementById('ed-id').value=t.id;
@@ -1276,7 +1347,7 @@ function submitEdit(){
 
 function renderTasks(){
   const p=cur();document.getElementById('tasks-sub').textContent=p?`Projet : ${p.name}`:'—';
-  const isDemo=p&&p.id==='p_demo';
+  const isDemo=isDemoProj(p);
   const addBtn=document.getElementById('btn-add-task');
   if(addBtn)addBtn.style.display=isDemo?'none':'';
   document.querySelectorAll('#pg-tasks th.actions-col').forEach(el=>el.style.display=isDemo?'none':'');
@@ -1347,7 +1418,7 @@ function updateResourcePanel(){
 let dragSrcId=null;
 function renderOrd(){
   const p=cur();const tb=document.getElementById('ord-tb');
-  const isDemo=p&&p.id==='p_demo';
+  const isDemo=isDemoProj(p);
   const addBtnOrd=document.getElementById('btn-add-task-ord');
   if(addBtnOrd)addBtnOrd.style.display=isDemo?'none':'';
   document.querySelectorAll('.actions-col-ord').forEach(el=>el.style.display=isDemo?'none':'');
@@ -1901,34 +1972,350 @@ function toast(msg,type='info'){
 // ═══════════════════════════════════════════════
 // DEMO DATA (exemple M.Gaye UCAO Lic Pro 2020-2021 p.28)
 // ═══════════════════════════════════════════════
-function loadDemo(){
-  if(projs.length)return;
-  const demo={
-    id:'p_demo',name:'Projet Bâtiment (M.Gaye UCAO)',
-    desc:'Exemple du cours RO Lic Pro 2020-2021 — p.28',
-    date:'2024-01-01',
-    tasks:[
-      {id:'A',name:'Tâche A',dur:16,preds:[],early:null,late:null,margin:null,critical:false},
-      {id:'B',name:'Tâche B',dur:14,preds:[],early:null,late:null,margin:null,critical:false},
-      {id:'C',name:'Tâche C',dur:20,preds:[],early:null,late:null,margin:null,critical:false},
-      {id:'D',name:'Tâche D',dur:8,preds:['A','B'],early:null,late:null,margin:null,critical:false},
-      {id:'E',name:'Tâche E',dur:18,preds:['B'],early:null,late:null,margin:null,critical:false},
-      {id:'F',name:'Tâche F',dur:25,preds:['B','C'],early:null,late:null,margin:null,critical:false},
-      {id:'G',name:'Tâche G',dur:15,preds:['D','E','F'],early:null,late:null,margin:null,critical:false},
-      {id:'H',name:'Tâche H',dur:17,preds:['E'],early:null,late:null,margin:null,critical:false},
-      {id:'I',name:'Tâche I',dur:10,preds:['D','E','F'],early:null,late:null,margin:null,critical:false},
-    ],
-    calcDone:false,dur:0,created:Date.now()
-  };
-  projs.push(demo);
-  const r=pertCalc(demo.tasks);
-  demo.tasks.forEach(t=>{const c=r.map[t.id];if(c){t.early=c.early;t.late=c.late;t.margin=c.margin;t.critical=c.critical;}});
-  demo.calcDone=true;demo.dur=r.dur;
-  curId='p_demo';sv();
+// Exemples fournis avec l'application (non modifiables)
+const DEMO_GAYE={
+  id:'p_demo_gaye',name:'Exemple du cours (M. Gaye)',
+  desc:'Exemple PERT/CPM du cours RO — M. Gaye, UCAO',
+  tasks:[
+    {id:'A',name:'Tâche A',dur:16,preds:[]},
+    {id:'B',name:'Tâche B',dur:14,preds:[]},
+    {id:'C',name:'Tâche C',dur:20,preds:[]},
+    {id:'D',name:'Tâche D',dur:8,preds:['A','B']},
+    {id:'E',name:'Tâche E',dur:18,preds:['B']},
+    {id:'F',name:'Tâche F',dur:25,preds:['B','C']},
+    {id:'G',name:'Tâche G',dur:15,preds:['D','E','F']},
+    {id:'H',name:'Tâche H',dur:17,preds:['E']},
+    {id:'I',name:'Tâche I',dur:10,preds:['D','E','F']},
+  ]};
+const DEMO_CAS1={
+  id:'p_demo_cas1',name:'TD1 — CAS 1 : Production de vélo',
+  desc:'TD1 Planification de projet — M. A. Sow, LRSI3 UCAO-Dakar, 10-01-2026',
+  tasks:[
+    {id:'A',name:'Tâche A',dur:30,preds:['C']},
+    {id:'B',name:'Tâche B',dur:10,preds:['F']},
+    {id:'C',name:'Tâche C',dur:20,preds:['D']},
+    {id:'D',name:'Tâche D',dur:12,preds:[]},
+    {id:'E',name:'Tâche E',dur:60,preds:['A']},
+    {id:'F',name:'Tâche F',dur:5,preds:['C']},
+    {id:'G',name:'Tâche G',dur:17,preds:['B']},
+  ]};
+const DEMO_CAS2={
+  id:'p_demo_cas2',name:'TD1 — CAS 2 : Intégration d’un GED (Lab0)',
+  desc:'TD1 Planification de projet — M. A. Sow, LRSI3 UCAO-Dakar, 10-01-2026',
+  tasks:[
+    {id:'A',name:'Tâche A',dur:2,preds:[]},
+    {id:'B',name:'Tâche B',dur:3,preds:[]},
+    {id:'C',name:'Tâche C',dur:2,preds:['A']},
+    {id:'D',name:'Tâche D',dur:7,preds:['A','B']},
+    {id:'E',name:'Tâche E',dur:5,preds:['C']},
+    {id:'F',name:'Tâche F',dur:3,preds:['D','E']},
+    {id:'G',name:'Tâche G',dur:3,preds:['F']},
+  ]};
+function ensureDemos(){
+  // ancien identifiant de l'exemple unique -> retiré
+  projs=projs.filter(p=>p.id!=='p_demo');
+  [DEMO_GAYE,DEMO_CAS1,DEMO_CAS2].forEach(d=>{
+    if(projs.find(p=>p.id===d.id))return;
+    const proj={
+      id:d.id,name:d.name,desc:d.desc,date:'2026-01-10',budget:null,
+      tasks:d.tasks.map(t=>({id:t.id,name:t.name,dur:t.dur,preds:[...t.preds],cost:null,resource:'',early:null,late:null,margin:null,critical:false})),
+      calcDone:false,dur:0,created:Date.now()
+    };
+    const r=pertCalc(proj.tasks);
+    proj.tasks.forEach(t=>{const c=r.map[t.id];if(c){t.early=c.early;t.late=c.late;t.margin=c.margin;t.critical=c.critical;}});
+    proj.calcDone=true;proj.dur=r.dur;
+    projs.push(proj);
+  });
+  sv();
+}
+function loadDemo(){ensureDemos();}
+
+// ═══════════════════════════════════════════════
+// DIAGRAMME DE GANTT
+// ═══════════════════════════════════════════════
+let ganttScale='jour';
+function setGanttScale(s){ganttScale=s;renderGantt();}
+function renderGantt(){
+  const wrap=document.getElementById('gantt-wrap');
+  if(!wrap)return;
+  const anal=document.getElementById('gantt-analyse');
+  const kD=document.getElementById('g-kpi-dur');
+  const kC=document.getElementById('g-kpi-crit');
+  const kM=document.getElementById('g-kpi-marge');
+  const bj=document.getElementById('gantt-b-jour'),bs=document.getElementById('gantt-b-sem');
+  if(bj&&bs){bj.classList.toggle('pri',ganttScale==='jour');bs.classList.toggle('pri',ganttScale==='semaine');}
+  const p=cur();
+  if(!p||!p.tasks.length||!p.calcDone){
+    if(kD){kD.textContent='—';kC.textContent='—';kM.textContent='—';}
+    wrap.innerHTML='<div class="gantt-empty"><i class="bi bi-bar-chart-steps"></i><div style="font-weight:600;color:var(--t2);margin-bottom:4px">Aucun planning à afficher</div><div>Ajoutez des tâches puis lancez «Calculer»</div></div>';
+    if(anal)anal.innerHTML='<span style="color:var(--t3)">—</span>';
+    return;
+  }
+  const {sorted,dur}=pertCalc(p.tasks);
+  const total=Math.max(1,Math.ceil(dur));
+  const dayW=ganttScale==='jour'?34:13;
+  const W=total*dayW;
+  const nWeeks=Math.ceil(total/7);
+  let weeks='',days='';
+  for(let w=0;w<nWeeks;w++){
+    const n=Math.min(7,total-w*7);
+    weeks+=`<div class="gt-week" style="width:${n*dayW}px">${n*dayW>=56?'Semaine '+(w+1):''}</div>`;
+  }
+  for(let d=0;d<total;d++){
+    const isWk=d%7===0;
+    const lbl=ganttScale==='jour'?(d+1):(isWk?(d+1):'');
+    days+=`<div class="gt-day${isWk?' wk':''}" style="width:${dayW}px">${lbl}</div>`;
+  }
+  let labels='<div class="gt-lhead">Tâche / activité</div>';
+  let rows='';
+  sorted.forEach(t=>{
+    const left=t.early*dayW, bw=Math.max(2,t.dur*dayW);
+    const marg=(t.late-t.early)*dayW;
+    labels+=`<div class="gt-lrow" title="${t.name}"><b>${t.id}</b><span>${t.name}</span><span class="gt-ldur">${t.dur}j</span></div>`;
+    rows+=`<div class="gt-row">
+      ${marg>0.5?`<div class="gt-margin" style="left:${left+bw}px;width:${marg}px" title="Marge de ${t.margin} jour(s)"></div>`:''}
+      <div class="gt-bar${t.critical?' cr':''}" style="left:${left}px;width:${bw}px" title="${t.name} — jour ${t.early} à ${t.early+t.dur} (${t.dur} j)">${bw>=30?t.dur+'j':''}</div>
+    </div>`;
+  });
+  wrap.innerHTML=`
+    <div class="gt">
+      <div class="gt-labels">${labels}</div>
+      <div class="gt-time"><div class="gt-grid" style="width:${W}px">
+        <div class="gt-weeks">${weeks}</div>
+        <div class="gt-days">${days}</div>
+        <div class="gt-rows" style="width:${W}px;background-image:repeating-linear-gradient(to right,var(--b) 0,var(--b) 1px,transparent 1px,transparent ${dayW}px)">${rows}</div>
+      </div></div>
+    </div>`;
+  const crit=sorted.filter(t=>t.critical).sort((a,b)=>a.early-b.early);
+  const totalMarge=sorted.reduce((s,t)=>s+(t.margin>0?t.margin:0),0);
+  kD.textContent=dur+' jours';
+  kC.textContent=crit.length+' / '+sorted.length;
+  kM.textContent=Math.round(totalMarge*100)/100+' j';
+  const leviers=sorted.filter(t=>!t.critical&&t.margin>0)
+    .map(t=>`<li><b>${t.id}</b> — ${t.name} : marge de ${t.margin} j (début possible entre J${t.early} et J${t.late})</li>`).join('');
+  anal.innerHTML=`
+    <div><b>Chemin critique :</b> ${crit.map(t=>t.id).join(' → ')||'—'} — durée totale ${dur} jours.</div>
+    ${leviers?`<div style="margin-top:8px"><b>Tâches avec marge (à décaler, pas à raccourcir) :</b></div><ul>${leviers}</ul>`:`<div style="margin-top:8px">Aucune marge : toutes les tâches sont sur le chemin critique.</div>`}
+    <div style="margin-top:8px">Pour réduire la durée du projet, raccourcissez une tâche du chemin critique. Décaler une tâche avec marge ne change pas la date de fin.</div>`;
+}
+
+// ═══════════════════════════════════════════════
+// EXPORT DU GANTT — EXCEL (.xlsx) ET PNG
+// ═══════════════════════════════════════════════
+function ganttReady(){
+  const p=cur();
+  if(!p||!p.tasks.length||!p.calcDone){toast('Aucun planning à exporter','er');return null;}
+  return p;
+}
+function ganttFileName(ext){
+  const p=cur();
+  const base=(p?p.name:'gantt').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase()||'gantt';
+  return 'gantt-'+base+'.'+ext;
+}
+function downloadBlob(blob,name){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);
+}
+function fitText(ctx,txt,maxW){
+  if(ctx.measureText(txt).width<=maxW)return txt;
+  let s=txt;
+  while(s.length>1&&ctx.measureText(s+'…').width>maxW)s=s.slice(0,-1);
+  return s+'…';
+}
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+}
+
+// Construit l'image complète du planning (tous les jours, sans défilement)
+function buildGanttCanvas(){
+  const p=cur();
+  const {sorted,dur}=pertCalc(p.tasks);
+  const total=Math.max(1,Math.ceil(dur));
+  const dayW=total<=21?42:total<=70?26:16;
+  const pad=24,labelW=280,headH=80,weekH=26,dayH=26,rowH=30,footH=76;
+  const W=pad+labelW+total*dayW+pad;
+  const top=pad+headH;
+  const rowsTop=top+weekH+dayH;
+  const rowsH=sorted.length*rowH;
+  const H=rowsTop+rowsH+footH;
+  const scale=2;
+  const c=document.createElement('canvas');
+  c.width=Math.round(W*scale);c.height=Math.round(H*scale);
+  const x=c.getContext('2d');x.scale(scale,scale);
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  const gx=pad+labelW;
+  const gridBottom=rowsTop+rowsH;
+  const crit=sorted.filter(t=>t.critical).sort((a,b)=>a.early-b.early).map(t=>t.id).join(' → ')||'—';
+
+  // Titre
+  x.textAlign='left';x.textBaseline='alphabetic';
+  x.fillStyle='#111827';x.font='700 19px Inter,Segoe UI,sans-serif';
+  x.fillText('Diagramme de Gantt',pad,pad+16);
+  x.fillStyle='#64748b';x.font='400 12px Inter,Segoe UI,sans-serif';
+  x.fillText(fitText(x,p.name+' — '+dur+' jours — chemin critique : '+crit,W-pad*2),pad,pad+36);
+
+  // Colonne des tâches
+  x.fillStyle='#f8fafc';x.fillRect(pad,top,labelW,gridBottom-top);
+  x.textAlign='left';x.textBaseline='middle';
+  x.fillStyle='#64748b';x.font='600 10px Inter,Segoe UI,sans-serif';
+  x.fillText('TÂCHE / ACTIVITÉ',pad+8,rowsTop-dayH/2+1);
+  x.textAlign='right';
+  x.fillText('DURÉE',pad+labelW-10,rowsTop-dayH/2+1);
+
+  // Semaines
+  x.textAlign='center';x.textBaseline='middle';
+  let wx=gx;
+  for(let w=0;w<Math.ceil(total/7);w++){
+    const n=Math.min(7,total-w*7),cw=n*dayW;
+    x.fillStyle='#f1f5f9';x.fillRect(wx,top,cw,weekH);
+    x.strokeStyle='#cbd5e1';x.lineWidth=1;x.strokeRect(wx+.5,top+.5,cw,weekH);
+    if(cw>=54){x.fillStyle='#334155';x.font='600 10px "DM Mono",monospace';x.fillText('Semaine '+(w+1),wx+cw/2,top+weekH/2+1);}
+    wx+=cw;
+  }
+
+  // Jours et grille verticale
+  for(let d=0;d<total;d++){
+    const dx=gx+d*dayW;
+    const isWk=d%7===0;
+    x.strokeStyle=isWk?'#cbd5e1':'#eef2f7';x.lineWidth=1;
+    x.beginPath();x.moveTo(dx+.5,top+weekH);x.lineTo(dx+.5,gridBottom);x.stroke();
+    if(dayW>=26||isWk){
+      x.fillStyle=isWk?'#334155':'#94a3b8';
+      x.font=(isWk?'600 ':'400 ')+'9px "DM Mono",monospace';
+      x.fillText(String(d+1),dx+dayW/2,rowsTop-dayH/2+1);
+    }
+  }
+  x.strokeStyle='#cbd5e1';x.lineWidth=1;
+  x.beginPath();x.moveTo(gx+total*dayW-.5,top);x.lineTo(gx+total*dayW-.5,gridBottom);x.stroke();
+  x.beginPath();x.moveTo(gx+.5,top);x.lineTo(gx+.5,gridBottom);x.stroke();
+  x.beginPath();x.moveTo(pad+.5,top);x.lineTo(pad+.5,gridBottom);x.stroke();
+
+  // Lignes et barres
+  sorted.forEach((t,i)=>{
+    const y=rowsTop+i*rowH;
+    x.strokeStyle='#e5e7eb';x.lineWidth=1;
+    x.beginPath();x.moveTo(pad,y+.5);x.lineTo(gx+total*dayW,y+.5);x.stroke();
+    // Libellé
+    x.textAlign='left';x.textBaseline='middle';
+    x.fillStyle='#eef2f7';roundRect(x,pad+8,y+7,26,16,4);x.fill();
+    x.fillStyle='#111827';x.font='600 10px "DM Mono",monospace';x.fillText(t.id,pad+13,y+15.5);
+    x.fillStyle='#334155';x.font='400 11.5px Inter,Segoe UI,sans-serif';
+    x.fillText(fitText(x,t.name,labelW-96),pad+42,y+15.5);
+    x.textAlign='right';x.fillStyle='#94a3b8';x.font='400 10px "DM Mono",monospace';
+    x.fillText(t.dur+'j',pad+labelW-10,y+15.5);
+    // Barre
+    const bx=gx+t.early*dayW, bw=Math.max(2,t.dur*dayW);
+    x.fillStyle=t.critical?'#e8194b':'#2563eb';roundRect(x,bx,y+6,bw,18,4);x.fill();
+    if(bw>=28){x.textAlign='center';x.fillStyle='#fff';x.font='500 10px "DM Mono",monospace';x.fillText(t.dur+'j',bx+bw/2,y+15.5);}
+    // Marge
+    const mg=(t.late-t.early)*dayW;
+    if(mg>1){
+      x.save();
+      x.beginPath();x.rect(bx+bw,y+12,mg,6);x.clip();
+      x.strokeStyle='#94a3b8';x.lineWidth=1.5;
+      for(let k=bx+bw-6;k<bx+bw+mg+6;k+=6){x.beginPath();x.moveTo(k,y+18);x.lineTo(k+6,y+12);x.stroke();}
+      x.restore();
+    }
+  });
+  x.strokeStyle='#e5e7eb';x.beginPath();x.moveTo(pad,gridBottom+.5);x.lineTo(gx+total*dayW,gridBottom+.5);x.stroke();
+
+  // Légende
+  const ly=gridBottom+34;
+  let lx=pad;
+  x.textAlign='left';x.textBaseline='middle';
+  [['#e8194b','Tâche critique (marge nulle)'],['#2563eb','Tâche non critique']].forEach(pair=>{
+    x.fillStyle=pair[0];roundRect(x,lx,ly-6,14,12,3);x.fill();
+    x.fillStyle='#475569';x.font='400 11px Inter,Segoe UI,sans-serif';
+    x.fillText(pair[1],lx+20,ly);
+    lx+=x.measureText(pair[1]).width+52;
+  });
+  x.save();
+  x.beginPath();x.rect(lx,ly-6,14,12);x.clip();
+  x.strokeStyle='#94a3b8';x.lineWidth=1.5;
+  for(let k=lx-6;k<lx+20;k+=6){x.beginPath();x.moveTo(k,ly+6);x.lineTo(k+6,ly-6);x.stroke();}
+  x.restore();
+  x.fillStyle='#475569';x.font='400 11px Inter,Segoe UI,sans-serif';x.fillText('Marge (retard possible)',lx+20,ly);
+  x.fillStyle='#94a3b8';x.font='400 10px Inter,Segoe UI,sans-serif';
+  x.fillText('Les barres partent des dates au plus tôt. Les hachures indiquent le retard possible sans décaler la fin du projet.',pad,ly+22);
+  return c;
+}
+
+function exportGanttPNG(){
+  if(!ganttReady())return;
+  const c=buildGanttCanvas();
+  c.toBlob(b=>{
+    if(!b){toast('Export PNG impossible','er');return;}
+    downloadBlob(b,ganttFileName('png'));
+    toast('Image PNG exportée','ok');
+  },'image/png');
+}
+
+// Ligne du temps + colonnes pour le classeur Excel
+function ganttSheetData(){
+  const p=cur();
+  const {sorted,dur}=pertCalc(p.tasks);
+  const total=Math.max(1,Math.ceil(dur));
+  const header=['ID','Tâche','Durée (j)','Début au plus tôt','Fin au plus tôt','Début au plus tard','Fin au plus tard','Marge (j)','Critique'];
+  for(let d=1;d<=total;d++)header.push('J'+d);
+  const rows=sorted.map(t=>{
+    const r=[t.id,t.name,t.dur,t.early,t.early+t.dur,t.late,t.late+t.dur,t.margin,t.critical?'Oui':'Non'];
+    for(let d=1;d<=total;d++)r.push(d>t.early&&d<=t.early+t.dur?'X':'');
+    return r;
+  });
+  return {header,rows,total,dur};
+}
+function loadXLSX(){
+  if(window.XLSX)return Promise.resolve(window.XLSX);
+  if(window._xlsxLoading)return window._xlsxLoading;
+  window._xlsxLoading=new Promise((res,rej)=>{
+    const s=document.createElement('script');
+    s.src='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+    s.onload=()=>window.XLSX?res(window.XLSX):rej(new Error('XLSX indisponible'));
+    s.onerror=()=>{window._xlsxLoading=null;rej(new Error('Téléchargement impossible'));};
+    document.head.appendChild(s);
+  });
+  return window._xlsxLoading;
+}
+async function exportGanttExcel(){
+  const p=ganttReady();if(!p)return;
+  const {header,rows,total,dur}=ganttSheetData();
+  try{
+    const XLSX=await loadXLSX();
+    const aoa=[header,...rows];
+    const ws=XLSX.utils.aoa_to_sheet(aoa);
+    ws['!cols']=[{wch:6},{wch:32},{wch:9},{wch:16},{wch:14},{wch:16},{wch:14},{wch:9},{wch:9}];
+    for(let d=0;d<total;d++)ws['!cols'].push({wch:4});
+    ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:aoa.length-1,c:header.length-1}})};
+    const wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,ws,'Gantt');
+    const info=XLSX.utils.aoa_to_sheet([
+      ['Projet',p.name],
+      ['Durée totale (jours)',dur],
+      ['Nombre de tâches',rows.length],
+      ['Tâches critiques',rows.filter(r=>r[8]==='Oui').map(r=>r[0]).join(', ')],
+      ['Exporté le',new Date().toLocaleString('fr-FR')]
+    ]);
+    info['!cols']=[{wch:22},{wch:50}];
+    XLSX.utils.book_append_sheet(wb,info,'Résumé');
+    XLSX.writeFile(wb,ganttFileName('xlsx'));
+    toast('Fichier Excel exporté','ok');
+  }catch(e){
+    const csv=[header,...rows].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+    downloadBlob(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),ganttFileName('csv'));
+    toast('Excel indisponible : fichier CSV exporté','info');
+  }
 }
 
 // ═══ INIT ═══
-ld();renderSidebar();goTo('home');
+ld();ensureDemos();renderSidebar();goTo('home');
 window.addEventListener('resize',()=>{
   if(document.getElementById('pg-graph').classList.contains('on'))drawPERT();
 });
